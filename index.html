@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Biodata Modern</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .container{
+            width: 420px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        .container h2{
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .input-group{
+            margin-bottom: 18px;
+        }
+
+        .input-group label{
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .input-group input,
+        .input-group select{
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-size: 14px;
+        }
+
+        .input-group input::placeholder{
+            color: #eee;
+        }
+
+        .input-group select option{
+            color: black;
+        }
+
+        button{
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: white;
+            color: #0077ff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover{
+            transform: scale(1.03);
+            background: #f1f1f1;
+        }
+
+        .hasil{
+            margin-top: 25px;
+            background: rgba(255,255,255,0.15);
+            padding: 18px;
+            border-radius: 15px;
+        }
+
+        .hasil h3{
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .hasil p{
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Form Biodata</h2>
+
+        <div class="input-group">
+            <label>Nama</label>
+            <input type="text" id="nama" placeholder="Masukkan nama">
+        </div>
+
+        <div class="input-group">
+            <label>NIM</label>
+            <input type="text" id="nim" placeholder="Masukkan NIM">
+        </div>
+
+        <div class="input-group">
+            <label>Program Studi</label>
+            <select id="prodi">
+                <option value="">-- Pilih Prodi --</option>
+                <option value="Teknik Informatika">Teknik Informatika</option>
+                <option value="Sistem Informasi">Sistem Informasi</option>
+                <option value="Teknologi Informasi">Teknologi Informasi</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Tanggal Lahir</label>
+            <input type="date" id="tanggal">
+        </div>
+
+        <button onclick="tampilkanData()">
+            Tampilkan Data
+        </button>
+
+        <div class="hasil">
+            <h3>Hasil Data</h3>
+
+            <p id="hasilNama"></p>
+            <p id="hasilNim"></p>
+            <p id="hasilProdi"></p>
+            <p id="hasilTanggal"></p>
+        </div>
+
+    </div>
+
+    <script>
+
+        function tampilkanData(){
+
+            let nama = document.getElementById("nama").value;
+            let nim = document.getElementById("nim").value;
+            let prodi = document.getElementById("prodi").value;
+            let tanggal = document.getElementById("tanggal").value;
+
+            document.getElementById("hasilNama").innerHTML =
+            "Nama : " + nama;
+
+            document.getElementById("hasilNim").innerHTML =
+            "NIM : " + nim;
+
+            document.getElementById("hasilProdi").innerHTML =
+            "Program Studi : " + prodi;
+
+            document.getElementById("hasilTanggal").innerHTML =
+            "Tanggal Lahir : " + tanggal;
+        }
+
+    </script>
+
+</body>
+</html>
